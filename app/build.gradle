@@ -1,33 +1,35 @@
-plugins {
-    id 'com.android.application'
-    id 'org.jetbrains.kotlin.android'
-}
+package com.example.crazyy
 
-android {
-    namespace 'com.example.crazyy'
-    compileSdk 34
+import android.app.Activity
+import android.os.Bundle
+import android.webkit.WebView
+import android.webkit.WebViewClient
 
-    defaultConfig {
-        applicationId "com.example.crazyy"
-        minSdk 24
-        targetSdk 34
-        versionCode 1
-        versionName "1.0"
-    }
-    buildTypes {
-        release {
-            minifyEnabled false
-        }
-    }
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
-    }
-    kotlinOptions {
-        jvmTarget = '17'
-    }
-}
+class MainActivity : Activity() {
 
-dependencies {
-    implementation 'androidx.appcompat:appcompat:1.6.1'
+    private lateinit var webView: WebView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        webView = WebView(this)
+        webView.settings.javaScriptEnabled = true
+        webView.settings.allowFileAccess = true
+        webView.webViewClient = WebViewClient()
+
+        webView.addJavascriptInterface(object {
+            @android.webkit.JavascriptInterface
+            fun unlockApp() {
+                runOnUiThread {
+                    stopLockTask()
+                    finish()
+                }
+            }
+        }, "AndroidBridge")
+
+        webView.loadUrl("https://raw.githubusercontent.com/trejdsejda-dot/crazyy/main/index1.html")
+        setContentView(webView)
+
+        startLockTask()
+    }
 }
