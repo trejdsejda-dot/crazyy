@@ -1,16 +1,12 @@
 package com.example.crazyy
 
-import android.app.ActivityManager
-import android.content.Context
-import android.media.MediaPlayer
+import android.app.Activity
 import android.os.Bundle
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import androidx.appcompat.app.AppCompatActivity
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : Activity() {
 
-    private var mediaPlayer: MediaPlayer? = null
     private lateinit var webView: WebView
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,14 +21,12 @@ class MainActivity : AppCompatActivity() {
             @android.webkit.JavascriptInterface
             fun unlockApp() {
                 runOnUiThread {
-                    mediaPlayer?.stop()
                     stopLockTask()
                     finish()
                 }
             }
         }, "AndroidBridge")
 
-        // Загружаем HTML из твоего репозитория
         webView.loadUrl("https://raw.githubusercontent.com/trejdsejda-dot/crazyy/main/index1.html")
         setContentView(webView)
 
