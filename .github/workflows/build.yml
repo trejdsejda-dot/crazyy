@@ -22,16 +22,15 @@ jobs:
           mv $ANDROID_HOME/cmdline-tools/cmdline-tools $ANDROID_HOME/cmdline-tools/latest
           export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin
           yes | sdkmanager --licenses
-          
-      - name: Generate Gradle Wrapper
-        run: gradle wrapper
-          
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
 
-      - name: Build with Gradle
-        run: ./gradlew assembleDebug
+      - name: Download and Setup Gradle 8.4
+        run: |
+          wget https://services.gradle.org/distributions/gradle-8.4-bin.zip
+          unzip -q gradle-8.4-bin.zip
           
+      - name: Build with Gradle
+        run: ./gradle-8.4/bin/gradle assembleDebug
+        
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
